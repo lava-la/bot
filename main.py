@@ -1,3 +1,6 @@
+from telegram.ext import Application
+# import os
+# from dotenv import load_dotenv
 import os
 import random
 import time
@@ -8,7 +11,8 @@ from dotenv import load_dotenv
 
 # Загружаем переменные окружения
 load_dotenv()
-BOT_TOKEN = os.getenv('BOT_TOKEN')
+def main():
+    application = Application.builder().token(os.getenv('BOT_TOKEN')).build()
 
 # Глобальные переменные для хранения данных
 user_games = {}  # {user_id: {secret_number: int, attempts: int, start_time: datetime}}
@@ -475,6 +479,8 @@ def main():
     drop_pending_updates=True,
     allowed_updates=Update.ALL_TYPES
 )
+
+    application.run_polling()
 
 if __name__ == "__main__":
     main()
